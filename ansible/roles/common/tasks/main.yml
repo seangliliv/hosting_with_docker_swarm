@@ -1,0 +1,27 @@
+---
+ 
+- name: Update apt cache
+  ansible.builtin.apt:
+    update_cache: yes
+  become: true
+
+- name: Upgrade installed packages
+  ansible.builtin.apt:
+    upgrade: dist
+  become: true
+
+- name: Install common packages
+  ansible.builtin.apt:
+    name:
+      - curl
+      - wget
+      - git
+      - vim
+      - unzip
+      - htop
+      - net-tools
+      - ca-certificates
+      - gnupg
+      - lsb-release
+    state: present
+  become: true

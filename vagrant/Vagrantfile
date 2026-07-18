@@ -1,0 +1,62 @@
+# -*- mode: ruby -*-
+# vi: set ft=ruby :
+
+Vagrant.configure("2") do |config|
+
+  config.vm.box = "bento/ubuntu-24.04"
+
+  # Disable automatic box update checks
+  config.vm.box_check_update = false
+
+  # ==========================
+  # DEVOPS SERVER
+  # ==========================
+  config.vm.define "devops" do |devops|
+
+    devops.vm.hostname = "devops"
+
+    devops.vm.network "private_network", ip: "192.168.56.10"
+
+    devops.vm.provider "virtualbox" do |vb|
+      vb.name = "devops"
+      vb.memory = 4096
+      vb.cpus = 2
+    end
+
+  end
+
+  # ==========================
+  # SWARM MANAGER
+  # ==========================
+  config.vm.define "manager" do |manager|
+
+    manager.vm.hostname = "manager"
+
+    manager.vm.network "private_network", ip: "192.168.56.20"
+
+    manager.vm.provider "virtualbox" do |vb|
+      vb.name = "manager"
+      vb.memory = 2048
+      vb.cpus = 2
+    end
+
+  end
+
+  # ==========================
+  # SWARM WORKER
+  # ==========================
+  config.vm.define "worker01" do |worker|
+
+    worker.vm.hostname = "worker01"
+
+    worker.vm.network "private_network", ip: "192.168.56.21"
+
+    worker.vm.provider "virtualbox" do |vb|
+      vb.name = "worker01"
+      vb.memory = 2048
+      vb.cpus = 2
+    end
+
+  end
+
+end
