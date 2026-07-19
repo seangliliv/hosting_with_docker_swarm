@@ -1,0 +1,4 @@
+---
+- name: Worker task placeholder
+  ansible.builtin.debug:
+    msg: "Worker {{ inventory_hostname }} is ready to join the swarm."

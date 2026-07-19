@@ -1,0 +1,6 @@
+---
+swarm_manager: manager
+swarm_worker_nodes:
+  - worker01
+# defaults file for roles/swarm
+

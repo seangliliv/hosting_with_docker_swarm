@@ -1,2 +1,16 @@
+# ---
+# - import_tasks: manager.yml
+#   when: "'swarm_managers' in group_names"
+
+# - import_tasks: worker.yml
+#   when: "'swarm_workers' in group_names"
+
 ---
-# tasks file for roles/swarm
+- import_tasks: init.yml
+  when: "'swarm_managers' in group_names"
+
+- import_tasks: join.yml
+  when: "'swarm_workers' in group_names"
+
+- import_tasks: verify.yml
+  when: "'swarm_managers' in group_names"

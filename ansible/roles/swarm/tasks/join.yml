@@ -1,0 +1,4 @@
+---
+- name: Worker join placeholder
+  ansible.builtin.debug:
+    msg: "Worker {{ inventory_hostname }} will join in the next step."

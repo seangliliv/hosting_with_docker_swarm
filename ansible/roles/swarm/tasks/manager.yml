@@ -1,0 +1,13 @@
+---
+- name: Initialize Docker Swarm
+  community.docker.docker_swarm:
+    state: present
+    advertise_addr: "192.168.56.20"
+
+- name: Get Swarm information
+  community.docker.docker_swarm_info:
+  register: swarm_info
+
+- name: Show worker join token
+  ansible.builtin.debug:
+    msg: "{{ swarm_info.swarm_facts.JoinTokens.Worker }}"

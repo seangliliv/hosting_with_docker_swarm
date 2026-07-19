@@ -1,0 +1,21 @@
+# ---
+# - name: Configure Docker Swarm
+#   hosts: all
+#   become: true
+
+#   roles:
+#     - swarm
+
+
+---
+- name: Initialize Docker Swarm Manager
+  hosts: swarm_managers
+  become: true
+  roles:
+    - swarm
+
+- name: Join Docker Swarm Workers
+  hosts: swarm_workers
+  become: true
+  roles:
+    - swarm
